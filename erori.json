@@ -1,0 +1,21 @@
+{
+    "info_erori": {
+        "400": {
+            "titlu": "Cerere invalidă",
+            "text": "Solicitarea dumneavoastră nu poate fi procesată",
+            "imagine": "400.jpg"
+        },
+        "403": {
+            "titlu": "Acces interzis",
+            "text": "Nu aveți permisiunea de a accesa această resursă",
+            "imagine": "403.jpg"
+        },
+        "404": {
+            "titlu": "Pagină negăsită",
+            "text": "Pagina solicitată nu a fost găsită",
+            "imagine": "404.jpg"
+        }
+    },
+    "cale_baza": "/imagini/erori/",
+    "eroare_default": "404"
+}

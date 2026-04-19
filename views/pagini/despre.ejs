@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titlu %></title>
+    <link rel="stylesheet" href="/resurse/css/custom.css">
+    <link rel="stylesheet" href="/resurse/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    
+    <main class="container my-5">
+        <h1>Despre Future Digital Technology</h1>
+        
+        <section class="my-5">
+            <h2>Misiunea Noastră</h2>
+            <p>Future Digital Technology este lider în domeniul tehnologiilor digitale, comunicațiilor satelitare și soluțiilor de networking avansate. Oferim echipamente și servicii de cea mai înaltă calitate pentru clienți din România și Europa.</p>
+        </section>
+        
+        <section class="my-5">
+            <h2>Domenii de Activitate</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-satellite-dish text-primary"></i> Comunicații Satelitare</h3>
+                            <p>Sisteme profesionale de recepție și transmisie satelit pentru TV, internet și comunicații.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-network-wired text-primary"></i> Networking</h3>
+                            <p>Echipamente enterprise: routere, switch-uri, firewall-uri și soluții cloud.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-microchip text-primary"></i> Electronică</h3>
+                            <p>Componente electronice, sisteme embedded și automatizări SmartHome.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="my-5">
+            <h2>De Ce Să Ne Alegeți</h2>
+            <ul class="list-unstyled">
+                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <strong>Experiență</strong> - Peste 15 ani în industrie</li>
+                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <strong>Calitate</strong> - Produse certificate de top branduri</li>
+                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <strong>Suport</strong> - Asistență tehnică 24/7</li>
+                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <strong>Garanție</strong> - Toate produsele cu garanție extinsă</li>
+            </ul>
+        </section>
+    </main>
+    
+    <%- include('../fragmente/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!-- ═══════════════════════════════════════════════════════════════
+ETAPA 5 - CERINȚA 8: FRAGMENT GALERIE STATICĂ
+Fragment refolosibil pentru homepage și pagină dedicată
+════════════════════════════════════════════════════════════════ -->
+
+<section class="galerie-statica">
+    <h2><%= typeof titluGalerie !== 'undefined' ? titluGalerie : 'Galerie Produse' %></h2>
+    
+    <% if (typeof oraCurenta !== 'undefined') { %>
+    <p class="text-center text-muted small mb-4">
+        <i class="fas fa-clock me-2"></i>
+        Imagini afișate pentru ora: <%= oraCurenta.getHours() %>:<%=oraCurenta.getMinutes().toString().padStart(2, '0') %>
+    </p>
+    <% } %>
+    
+    <div class="grid-galerie">
+        <% if (imagini && imagini.length > 0) { %>
+            <% imagini.forEach((img, index) => { %>
+                <figure>
+                    <picture>
+                        <!-- Surse responsive (vor fi generate cu Sharp) -->
+                        <!-- Ecran mic: 300px -->
+                        <source 
+                            srcset="<%= caleGalerie %>small/<%= img.cale_relativa %>" 
+                            media="(max-width: 700px)"
+                        >
+                        <!-- Ecran mediu: 400px -->
+                        <source 
+                            srcset="<%= caleGalerie %>medium/<%= img.cale_relativa %>" 
+                            media="(max-width: 1000px)"
+                        >
+                        <!-- Ecran mare: imagine originală -->
+                        <img 
+                            src="<%= caleGalerie %><%= img.cale_relativa %>" 
+                            alt="<%= img.alternativ || img.nume_imag %>"
+                            title="<%= img.descriere_imag %>"
+                            loading="lazy"
+                        >
+                    </picture>
+                    
+                    <figcaption>
+                        <%= img.descriere_imag %>
+                        
+                        <!-- Atribuire pentru imagini CC-BY -->
+                        <% if (img.atribuire && img.atribuire.licenta === 'CC-BY') { %>
+                            <div class="atribuire-imagine">
+                                Imagine: 
+                                <% if (img.atribuire.link_imagine) { %>
+                                    <a href="<%= img.atribuire.link_imagine %>" target="_blank" rel="noopener">
+                                        <%= img.atribuire.autor %>
+                                    </a>
+                                <% } else { %>
+                                    <%= img.atribuire.autor %>
+                                <% } %>
+                                (CC-BY)
+                            </div>
+                        <% } %>
+                    </figcaption>
+                </figure>
+            <% }); %>
+        <% } else { %>
+            <p class="text-center text-muted">
+                Nu există imagini de afișat pentru acest interval orar.
+            </p>
+        <% } %>
+    </div>
+</section>

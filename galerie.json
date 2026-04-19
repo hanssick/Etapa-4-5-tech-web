@@ -1,0 +1,101 @@
+{
+  "cale_galerie": "/resurse/imagini/galerie/",
+  "imagini": [
+    {
+      "cale_relativa": "satelit-comunicatii.svg",
+      "nume_imag": "Satelit Comunicații",
+      "alternativ": "Satelit de comunicații în orbită",
+      "descriere_imag": "Satelit modern de comunicații geostaționare",
+      "intervale_ore": [[0, 23]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "antena-satelit.svg",
+      "nume_imag": "Antenă Satelit",
+      "alternativ": "Antenă parabolică pentru recepție satelit",
+      "descriere_imag": "Antenă parabolică profesională pentru recepție TV satelit",
+      "intervale_ore": [[6, 11], [18, 23]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "placa-electronica.svg",
+      "nume_imag": "Placă Electronică",
+      "alternativ": "Circuit imprimat cu componente electronice",
+      "descriere_imag": "Placă de bază cu procesoare și circuite integrate",
+      "intervale_ore": [[8, 17]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "server-rack.svg",
+      "nume_imag": "Server Rack",
+      "alternativ": "Rack cu servere IT",
+      "descriere_imag": "Infrastructură IT - servere în rack datacenter",
+      "intervale_ore": [[0, 23]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "fibra-optica.svg",
+      "nume_imag": "Fibră Optică",
+      "alternativ": "Cabluri de fibră optică",
+      "descriere_imag": "Rețea de fibră optică pentru telecomunicații",
+      "intervale_ore": [[9, 18]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "router-networking.svg",
+      "nume_imag": "Router Networking",
+      "alternativ": "Router profesional cu LED-uri",
+      "descriere_imag": "Echipament networking - router enterprise",
+      "intervale_ore": [[0, 23]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "smart-home.svg",
+      "nume_imag": "Smart Home",
+      "alternativ": "Sistem smart home cu control wireless",
+      "descriere_imag": "Automatizare casă inteligentă cu control wireless",
+      "intervale_ore": [[7, 22]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    },
+    {
+      "cale_relativa": "data-center.svg",
+      "nume_imag": "Data Center",
+      "alternativ": "Culoar în data center cu servere",
+      "descriere_imag": "Centru de date modern cu infrastructură cloud",
+      "intervale_ore": [[0, 23]],
+      "atribuire": {
+        "autor": "Future Digital Technology",
+        "licenta": "Custom SVG",
+        "sursa": "Internal"
+      }
+    }
+  ]
+}

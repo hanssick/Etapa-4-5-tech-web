@@ -1,0 +1,1184 @@
+// ═══════════════════════════════════════════════════════════════════
+// FUTURE DIGITAL TECHNOLOGY - STYLE PRINCIPAL
+// ETAPA 5 - Include HR stilizat cu gradient
+// ═══════════════════════════════════════════════════════════════════
+
+// Variabile pentru schema cromatică (electronică/satelit/IT)
+$primary-blue: #2563eb;
+$secondary-blue: #1e40af;
+$dark-blue: #1e3a8a;
+$tech-gray: #64748b;
+$light-gray: #e2e8f0;
+
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 1: HR STILIZAT CU GRADIENT
+// Identificator: efect-css-stilizare-hr
+// ═══════════════════════════════════════════════════════════════════
+
+hr.stilizat-electronice,
+hr.efect-css-stilizare-hr {
+  border: none;
+  height: 18px;
+  margin: 2rem auto;
+  width: 90%;
+  max-width: 900px;
+  
+  // Gradient liniar REPETITIV pentru efectul de bare paralele
+  background: repeating-linear-gradient(
+    to bottom,
+    $primary-blue,          // Bara albastru tech
+    $primary-blue 3px,      
+    $secondary-blue 3px,    // Bara albastru întunecat
+    $secondary-blue 6px,
+    transparent 6px,        // Spațiu transparent
+    transparent 9px
+  );
+  
+  // Rotunjirea borderelor pentru aspect plăcut
+  border-radius: 10px;
+  
+  // Shadow pentru efect 3D subtil
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Variantă alternativă cu gradient orizontal
+hr.stilizat-orizontal {
+  border: none;
+  height: 16px;
+  margin: 2rem auto;
+  width: 85%;
+  
+  background: repeating-linear-gradient(
+    to right,
+    $primary-blue,
+    $primary-blue 4px,
+    $tech-gray 4px,
+    $tech-gray 8px,
+    transparent 8px,
+    transparent 12px
+  );
+  
+  border-radius: 8px;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 4: EFECT DUOTONE
+// Identificator: efect-css-duotone
+// ═══════════════════════════════════════════════════════════════════
+
+.efect-css-duotone {
+  position: relative;
+  width: 400px;
+  height: 300px;
+  margin: 2rem auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  
+  // Imaginea de fundal
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  // Pseudoelement ::before - culoarea c1 (albastru tech)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $primary-blue;  // c1 - albastru tech
+    
+    // Mix-blend-mode pentru efect duotone
+    mix-blend-mode: screen;
+    
+    // Inițial ascuns în stânga (translateX -100%)
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  
+  // Pseudoelement ::after - culoarea c2 (albastru închis/cyan)
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $secondary-blue;  // c2 - albastru închis
+    
+    // Mix-blend-mode pentru efect duotone
+    mix-blend-mode: multiply;
+    
+    // Inițial ascuns în dreapta (translateX 100%)
+    transform: translateX(100%);
+    transition: transform 0.6s ease;
+  }
+  
+  // La hover: pseudoelementele vin și se suprapun
+  &:hover::before {
+    transform: translateX(0);  // Vine din stânga
+  }
+  
+  &:hover::after {
+    transform: translateX(0);  // Vine din dreapta
+  }
+}
+
+// Variantă cu delay diferit pentru before și after
+.efect-css-duotone-alt {
+  @extend .efect-css-duotone;
+  
+  &::before {
+    transition: transform 0.5s ease 0.1s;  // Delay 0.1s
+  }
+  
+  &::after {
+    transition: transform 0.5s ease 0.2s;  // Delay 0.2s
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 5: REFLEXIE TEXT
+// Identificator: efect-css-reflexie-text
+// ═══════════════════════════════════════════════════════════════════
+
+.efect-css-reflexie-text {
+  position: relative;
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  color: $primary-blue;
+  padding-right: 0.5rem;
+  
+  // Tranziție pentru schimbarea culorii
+  transition: color 0.3s ease;
+  
+  // Pseudoelement ::after pentru reflexie
+  &::after {
+    content: attr(data-text);  // Același text ca elementul original
+    position: absolute;
+    left: 100%;  // Poziționat în DREAPTA textului original
+    top: 0;
+    
+    // Reflexie față de axa OY (flip orizontal)
+    transform: scaleX(-1);
+    
+    // Culoare inițială (la fel ca textul)
+    color: $primary-blue;
+    
+    // Gradient mask pentru efect fade-out (de la stânga la dreapta)
+    background: linear-gradient(to right, transparent 0%, transparent 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    // Opacitate redusă pentru reflexie
+    opacity: 0.3;
+    
+    // Tranziție pentru schimbarea culorii
+    transition: color 0.3s ease, opacity 0.3s ease;
+    
+    // Pointer events pentru hover
+    pointer-events: auto;
+  }
+  
+  // Hover pe text → schimbă culoarea textului ȘI reflexiei
+  &:hover {
+    color: $secondary-blue;  // Culoare nouă
+    
+    &::after {
+      color: $secondary-blue;  // Reflexia se schimbă la fel
+      opacity: 0.5;  // Opacitate puțin mai mare la hover
+    }
+  }
+}
+
+// Variantă cu gradient fade-out mai pronunțat pe reflexie
+.efect-css-reflexie-text-fade {
+  @extend .efect-css-reflexie-text;
+  
+  &::after {
+    // Gradient fade-out de la opac la transparent
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  }
+}
+
+// Variantă pentru headings mici
+.efect-css-reflexie-text-small {
+  font-size: 2rem;
+  
+  &::after {
+    opacity: 0.25;
+  }
+  
+  &:hover::after {
+    opacity: 0.4;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 8: GALERIE STATICĂ
+// Identificator: galerie-statica
+// ═══════════════════════════════════════════════════════════════════
+
+.galerie-statica {
+  width: 100%;
+  padding: 3rem 0;
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  // Container grid pentru galerie
+  .grid-galerie {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    
+    // ECRAN MARE: Grid nx3 cu zig-zag
+    @media (min-width: 1001px) {
+      grid-template-columns: repeat(3, 1fr);
+      
+      // Pattern zig-zag: fiecare set de 3 imagini ocupă 3 rânduri
+      figure {
+        &:nth-child(6n+1) {
+          grid-column: 1 / 2;  // Poziția 1 (stânga)
+        }
+        &:nth-child(6n+2) {
+          grid-column: 2 / 3;  // Poziția 2 (mijloc)
+        }
+        &:nth-child(6n+3) {
+          grid-column: 3 / 4;  // Poziția 3 (dreapta)
+        }
+        &:nth-child(6n+4) {
+          grid-column: 1 / 2;  // Poziția 1 (stânga) - repetă
+        }
+        &:nth-child(6n+5) {
+          grid-column: 2 / 3;  // Poziția 2 (mijloc)
+        }
+        &:nth-child(6n) {
+          grid-column: 3 / 4;  // Poziția 3 (dreapta)
+        }
+      }
+    }
+    
+    // ECRAN MEDIU: 2 coloane, fără spații
+    @media (min-width: 701px) and (max-width: 1000px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    // ECRAN MIC: 1 coloană
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  // Figure pentru imagini
+  figure {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    // Tranziție
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-4px);
+    }
+  }
+  
+  // Picture și img
+  picture {
+    display: block;
+    width: 100%;
+  }
+  
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    
+    // Inițial: brightness 50%
+    filter: brightness(0.5);
+    
+    // Tranziție brightness: 1.2s
+    transition: filter 1.2s ease, transform 0.3s ease;  // Adăugat transform pentru zoom
+  }
+  
+  // Hover pe figure → brightness 100% + ZOOM
+  figure:hover img {
+    filter: brightness(1);
+    transform: scale(1.1);  // BONUS: Zoom 110% la hover
+  }
+  
+  // Figcaption
+  figcaption {
+    padding: 1rem;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 0.95rem;
+    
+    // Tranziție culoare: 1.2s
+    transition: background-color 1.2s ease, color 1.2s ease;
+    
+    // Counter pentru numerotare (decimal-leading-zero)
+    counter-increment: galerie-counter;
+    
+    &::before {
+      content: counter(galerie-counter, decimal-leading-zero) ". ";
+      font-weight: 600;
+      color: $primary-blue;
+    }
+  }
+  
+  // Hover pe figure → schimbă culoarea figcaption
+  figure:hover figcaption {
+    background-color: $primary-blue;
+    color: white;
+    
+    &::before {
+      color: white;
+    }
+  }
+  
+  // Reset counter la începutul galeriei
+  .grid-galerie {
+    counter-reset: galerie-counter;
+  }
+}
+
+// Atribuire imagine (pentru licență CC-BY)
+.atribuire-imagine {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+  
+  a {
+    color: $primary-blue;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 10: EFECTE CSS DIVERSE
+// ═══════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────
+// 10c) TABEL TRANSPUS
+// ───────────────────────────────────────────────────────────────────
+
+// Tabel transpus pe ecran mediu (650px-1000px)
+@media (min-width: 651px) and (max-width: 1000px) {
+  #tabel-transpus {
+    
+    // Fiecare thead, tbody, tr devine block și float left
+    thead, tbody, tr {
+      display: block;
+      float: left;
+    }
+    
+    // Fiecare th și td devine block (stivuire verticală)
+    th, td {
+      display: block;
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem;
+    }
+    
+    // Elimină border-top pentru celule consecutive (scapă de border dublu)
+    td + td,
+    th + th {
+      border-top: none;
+    }
+    
+    // Elimină border-left pentru prima celulă din fiecare coloană
+    tr:first-child th,
+    tr:first-child td {
+      border-left: 2px solid $primary-blue;
+    }
+    
+    // Header transpus - stil special
+    thead th {
+      background-color: $primary-blue;
+      color: white;
+      font-weight: 700;
+      text-align: left;
+    }
+    
+    // Prima coloană (header-uri) - stil diferit
+    tbody tr:first-child td {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: $primary-blue;
+    }
+    
+    // Hover pe coloană transpusă
+    tr:hover {
+      background-color: #f8fafc;
+    }
+  }
+}
+
+// Pe alte dimensiuni - tabel normal
+#tabel-transpus {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  @media (max-width: 650px), (min-width: 1001px) {
+    thead {
+      background: linear-gradient(135deg, $primary-blue, $secondary-blue);
+      color: white;
+      
+      th {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 2px solid darken($primary-blue, 10%);
+      }
+    }
+    
+    tbody {
+      tr {
+        border-bottom: 1px solid #e2e8f0;
+        
+        &:hover {
+          background-color: #f8fafc;
+        }
+        
+        &:nth-child(even) {
+          background-color: #f9fafb;
+        }
+      }
+      
+      td {
+        padding: 1rem;
+        border: 1px solid #e2e8f0;
+        
+        &:first-child {
+          font-weight: 600;
+          color: $primary-blue;
+        }
+      }
+    }
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10b) TABEL RESPONSIVE
+// ───────────────────────────────────────────────────────────────────
+
+.tabel-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+#tabel-produse {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  // Header tabel
+  thead {
+    background: linear-gradient(135deg, $primary-blue, $secondary-blue);
+    color: white;
+    
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid darken($primary-blue, 10%);
+    }
+  }
+  
+  // Body tabel
+  tbody {
+    counter-reset: row-counter;
+    
+    tr {
+      border-bottom: 1px solid #e2e8f0;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: #f8fafc;
+      }
+      
+      &:nth-child(even) {
+        background-color: #f9fafb;
+      }
+    }
+    
+    td {
+      padding: 1rem;
+      
+      &:first-child {
+        font-weight: 600;
+        color: $primary-blue;
+      }
+    }
+  }
+  
+  // Footer tabel
+  tfoot {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    
+    td {
+      padding: 1rem;
+      text-align: center;
+      
+      &::before {
+        content: "Total produse: " counter(row-counter);
+      }
+    }
+    
+    tr {
+      counter-increment: row-counter;
+    }
+  }
+}
+
+// RESPONSIVE: Ecran mic (≤650px)
+@media (max-width: 650px) {
+  #tabel-produse {
+    thead {
+      display: none;  // Ascunde header-ul
+    }
+    
+    tbody tr {
+      display: block;
+      margin-bottom: 1.5rem;
+      border: 2px solid $primary-blue;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      background-color: white;
+      
+      &:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+    
+    tbody td {
+      display: block;
+      text-align: right;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      // Label înainte de fiecare celulă
+      &::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 700;
+        color: $primary-blue;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+      
+      &:first-child {
+        background-color: $primary-blue;
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-align: center;
+        border-radius: 6px 6px 0 0;
+        
+        &::before {
+          display: none;  // Nu afișa label pentru prima celulă
+        }
+      }
+    }
+    
+    tfoot {
+      display: block;
+      
+      td {
+        display: block;
+        text-align: center;
+      }
+    }
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10a) COLUMN-COUNT - Text pe coloane
+// ───────────────────────────────────────────────────────────────────
+
+.text-coloane {
+  // Ecran mare: 3 coloane
+  @media (min-width: 1001px) {
+    column-count: 3;
+    column-gap: 2rem;
+    
+    // Linie despărțitoare între coloane
+    column-rule: 2px solid $primary-blue;
+    column-rule-style: solid;
+  }
+  
+  // Ecran mediu: 2 coloane
+  @media (min-width: 701px) and (max-width: 1000px) {
+    column-count: 2;
+    column-gap: 1.5rem;
+    column-rule: 1px solid $tech-gray;
+  }
+  
+  // Ecran mic: 1 coloană (default, fără column-count)
+  @media (max-width: 700px) {
+    column-count: 1;
+  }
+  
+  // Stil text în coloane
+  text-align: justify;
+  hyphens: auto;
+  
+  p {
+    margin-bottom: 1rem;
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10b) ::SELECTION - Stilizare text selectat
+// ───────────────────────────────────────────────────────────────────
+
+::selection {
+  background-color: $primary-blue;     // Proprietate 1: fundal
+  color: white;                         // Proprietate 2: culoare text
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);  // Proprietate 3: shadow
+}
+
+::-moz-selection {
+  background-color: $primary-blue;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+// Stilizare specială pentru headings selectate
+h1::selection,
+h2::selection,
+h3::selection {
+  background-color: $secondary-blue;
+  color: $light-gray;
+}
+
+h1::-moz-selection,
+h2::-moz-selection,
+h3::-moz-selection {
+  background-color: $secondary-blue;
+  color: $light-gray;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10c) TEXT ANIMAT - Scrolling horizontal/vertical
+// ───────────────────────────────────────────────────────────────────
+
+.text-animat-container {
+  width: 100%;
+  overflow: hidden;  // Ascunde overflow (fără scrollbar)
+  background-color: $primary-blue;
+  padding: 1rem 0;
+  position: relative;
+  
+  .text-animat {
+    display: inline-block;
+    white-space: nowrap;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding-left: 100%;  // Start de la dreapta ecranului
+    
+    // Animație scrolling orizontal (dreapta → stânga)
+    animation: scrollHorizontal 20s linear infinite;
+  }
+}
+
+@keyframes scrollHorizontal {
+  0% {
+    transform: translateX(0);  // Start: complet în dreapta
+  }
+  100% {
+    transform: translateX(-100%);  // End: complet în stânga (dispare)
+    // Loop → revine la 0% automat
+  }
+}
+
+// Variantă verticală (opțional)
+.text-animat-vertical-container {
+  height: 200px;
+  overflow: hidden;
+  background-color: $tech-gray;
+  position: relative;
+  
+  .text-animat-vertical {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    
+    // Animație scrolling vertical (jos → sus)
+    animation: scrollVertical 10s linear infinite;
+  }
+}
+
+@keyframes scrollVertical {
+  0% {
+    top: 100%;  // Start: sub container
+  }
+  100% {
+    top: -100%;  // End: deasupra container
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10e) VIDEO CA BACKGROUND (cu fallback animație CSS)
+// ───────────────────────────────────────────────────────────────────
+
+.video-background-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  // VIDEO BACKGROUND (cerința profesoarei)
+  .video-background {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    transform: translateX(-50%) translateY(-50%);
+    object-fit: cover;
+    
+    // Fallback pentru browsere fără object-fit
+    @supports not (object-fit: cover) {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  
+  // FALLBACK: Background animat CSS (dacă video lipsește/nu se încarcă)
+  .animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;  // Sub video
+    
+    // Gradient animat
+    background: linear-gradient(
+      45deg,
+      #0f172a 0%,
+      #1e3a8a 25%,
+      #1e40af 50%,
+      #2563eb 75%,
+      #3b82f6 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    
+    // Particule animate (pseudo-elements)
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+    
+    // Layer de cercuri animate
+    &::before {
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.1) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+    
+    // Layer de linii animate
+    &::after {
+      background-image: 
+        linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.1) 50%, transparent 100%),
+        linear-gradient(0deg, transparent 0%, rgba(59, 130, 246, 0.1) 50%, transparent 100%);
+      background-size: 100px 100px;
+      animation: lineMove 10s linear infinite;
+    }
+  }
+  
+  // Overlay gradient pentru lizibilitate (peste video/animație)
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.6) 0%,
+      rgba(30, 64, 175, 0.4) 100%
+    );
+    z-index: -1;
+  }
+  
+  // Content peste video/animație
+  .video-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: white;
+    max-width: 1200px;
+    padding: 2rem;
+    
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+      animation: fadeInDown 1.5s ease-out;
+    }
+    
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+      animation: fadeInUp 1.5s ease-out 0.3s both;
+    }
+    
+    p {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 1.5s ease-out 0.6s both;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 1rem 3rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 3px solid white;
+      border-radius: 50px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1.5s ease-out 0.9s both;
+      
+      &:hover {
+        background-color: white;
+        color: $primary-blue;
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+  
+  // Scroll indicator
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: white;
+    text-align: center;
+    animation: bounce 2s infinite;
+    
+    i {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    span {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
+  }
+}
+
+// Animații pentru background (fallback CSS)
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes lineMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
+
+// Animații content
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .video-background-section {
+    .video-content {
+      h1 {
+        letter-spacing: 0.1em;
+      }
+    }
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 10d) BACKGROUND FIX + ANIMAȚIE
+// ───────────────────────────────────────────────────────────────────
+
+.section-background-fix {
+  min-height: 100vh;
+  position: relative;
+  
+  // Background fix la scroll
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  // Background inițial
+  background-image: url('/resurse/imagini/bg-tech-1.jpg');
+  
+  // Animație schimbare background la fiecare 10s
+  animation: changeBackground 30s ease-in-out infinite;
+  
+  // Overlay pentru lizibilitate text
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  
+  // Content peste background
+  .content-overlay {
+    position: relative;
+    z-index: 1;
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    
+    p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    }
+  }
+}
+
+// Keyframes pentru schimbare background
+@keyframes changeBackground {
+  0% {
+    background-image: url('/resurse/imagini/bg-tech-1.jpg');
+  }
+  33% {
+    background-image: url('/resurse/imagini/bg-tech-2.jpg');
+  }
+  66% {
+    background-image: url('/resurse/imagini/bg-tech-3.jpg');
+  }
+  100% {
+    background-image: url('/resurse/imagini/bg-tech-1.jpg');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// STILURI GENERALE
+// ═══════════════════════════════════════════════════════════════════
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+
+// Links
+a {
+  color: $primary-blue;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  
+  &:hover {
+    color: $secondary-blue;
+    text-decoration: underline;
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: $primary-blue;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: $secondary-blue;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Sections
+section {
+  padding: 3rem 0;
+  
+  &:nth-child(even) {
+    background-color: #ffffff;
+  }
+}
+
+// Cards
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+  }
+}

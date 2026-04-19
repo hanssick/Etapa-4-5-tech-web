@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Video Background - Future Digital Technology">
+    <meta name="author" content="Chiriac Ciprian-Mihai">
+    <title><%= titlu %></title>
+    
+    <!-- Bootstrap customizat -->
+    <link rel="stylesheet" href="/resurse/css/custom.css">
+    
+    <!-- CSS propriu -->
+    <link rel="stylesheet" href="/resurse/css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- ETAPA 5 - CERINȚA 10e: VIDEO CA BACKGROUND -->
+    <section class="video-background-section">
+        <!-- VIDEO REAL (cerința profesoarei) -->
+        <video class="video-background" autoplay muted loop playsinline>
+            <source src="/resurse/video/tech-background.mp4" type="video/mp4">
+        </video>
+        
+        <!-- FALLBACK: Animație CSS (dacă video nu se încarcă) -->
+        <div class="animated-background"></div>
+        
+        <!-- Content peste video/animație -->
+        <div class="video-content">
+            <h1>Explore</h1>
+            <h2>Future Digital Technology</h2>
+            <p>
+                Descoperă lumea fascinantă a tehnologiei satelitare, networking-ului avansat 
+                și soluțiilor digitale de ultimă generație. Conectăm viitorul prin inovație și performanță.
+            </p>
+            <a href="/" class="cta-button">Explorează Acum</a>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+            <span>Scroll</span>
+        </div>
+    </section>
+    
+    <!-- Secțiune normală după video -->
+    <section style="background-color: white; padding: 4rem 2rem; position: relative; z-index: 10;">
+        <div class="container">
+            <h2 class="text-center mb-5">Despre Video Background</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-video text-primary me-2"></i>
+                                Caracteristici Tehnice
+                            </h4>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Video Background:</strong> MP4 generat cu gradient animat
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Fallback CSS:</strong> Animație dacă video nu se încarcă
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Position Fixed:</strong> Video rămâne fix la scroll
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Object-fit Cover:</strong> Acoperire completă viewport
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Autoplay + Loop + Muted:</strong> Redare automată continuă
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-code text-primary me-2"></i>
+                                Implementare HTML + CSS
+                            </h4>
+                            <pre class="bg-light p-3 rounded small"><code>&lt;video class="video-background" 
+  autoplay muted loop&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+.video-background {
+  position: fixed;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.animated-background {
+  z-index: -3; /* Fallback */
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4">
+                <h5 class="alert-heading">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Observații
+                </h5>
+                <ul class="mb-0">
+                    <li><strong>Video Background:</strong> Fișier MP4 generat cu FFmpeg (gradient animat)</li>
+                    <li><strong>Fallback CSS:</strong> Animație CSS în 3 layer-uri dacă video nu se încarcă</li>
+                    <li>Video folosește <code>position: fixed</code> și <code>object-fit: cover</code></li>
+                    <li>Overlay semi-transparent pentru lizibilitatea textului</li>
+                    <li>Atribute video: <code>autoplay muted loop playsinline</code></li>
+                    <li>Responsive cu <code>clamp()</code> pentru font-size</li>
+                </ul>
+            </div>
+            
+            <div class="text-center mt-5">
+                <h4 class="mb-3">Video Background + Fallback CSS</h4>
+                <p class="text-muted mb-4">
+                    <strong>Dual approach:</strong> Video MP4 pentru cerința profesoarei + <br>
+                    Animație CSS ca fallback elegant pentru compatibilitate maximă!
+                </p>
+                <a href="/" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home me-2"></i>
+                    Înapoi la Homepage
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-2">
+                <i class="fas fa-satellite-dish me-2"></i>
+                Future Digital Technology © 2026
+            </p>
+            <p class="mb-0">
+                Chiriac Ciprian-Mihai - Grupă 211 - Universitatea din București
+            </p>
+            <p class="mt-2 small">
+                <span class="badge bg-secondary me-2">ETAPA 4</span>
+                <span class="badge bg-primary">ETAPA 5</span>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

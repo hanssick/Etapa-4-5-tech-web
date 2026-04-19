@@ -1,0 +1,115 @@
+// ═══════════════════════════════════════════════════════════════════
+// ETAPA 5 - CERINȚA 3: BOOTSTRAP CUSTOMIZAT
+// Customizare Bootstrap cu schema cromatică Future Digital Technology
+// ═══════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────
+// VARIABILE CUSTOMIZATE (ÎNAINTE de @import Bootstrap)
+// ───────────────────────────────────────────────────────────────────
+
+// Customizare culori de background - min 2 teme (PRIMARY și SECONDARY)
+// Schema cromatică: albastru tech / gri metalic pentru electronică
+$primary: #2563eb;       // Albastru tech (pentru satelit/IT)
+$secondary: #64748b;     // Gri metalic (pentru electronică)
+$success: #10b981;       // Verde tech
+$danger: #ef4444;        // Roșu avertisment
+$warning: #f59e0b;       // Portocaliu/Galben
+
+// Customizare culori font/text
+$body-color: #1e293b;              // Text întunecat
+$headings-color: #0f172a;          // Headings mai întunecat
+$link-color: $primary;             // Link-uri albastru tech
+$link-hover-color: darken($primary, 15%);
+
+// Dimensiuni ecran diferite pentru medii și mari
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 800px,      // Customizat: ecran mediu la 800px
+  lg: 1100px,     // Customizat: ecran mare la 1100px
+  xl: 1400px,
+  xxl: 1600px
+);
+
+// Dimensiunea razelor de border
+$border-radius: 8px;           // Border radius general
+$border-radius-sm: 4px;        // Border radius mic
+$border-radius-lg: 12px;       // Border radius mare
+$border-radius-xl: 16px;       // Border radius extra mare
+
+// Dimensiunea literelor headingurilor
+$h1-font-size: 2.5rem;    // 40px
+$h2-font-size: 2rem;      // 32px
+$h3-font-size: 1.75rem;   // 28px
+$h4-font-size: 1.5rem;    // 24px
+$h5-font-size: 1.25rem;   // 20px
+$h6-font-size: 1rem;      // 16px
+
+// Familia de font implicită
+$font-family-sans-serif: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: "Poppins", $font-family-sans-serif;
+
+// Variabile suplimentare customizate
+$box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$spacer: 1rem;
+$navbar-padding-y: 0.75rem;
+$navbar-padding-x: 1rem;
+$btn-padding-y: 0.5rem;
+$btn-padding-x: 1rem;
+$card-border-radius: $border-radius;
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
+
+// ───────────────────────────────────────────────────────────────────
+// IMPORT BOOTSTRAP (după variabile customizate)
+// ───────────────────────────────────────────────────────────────────
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// ───────────────────────────────────────────────────────────────────
+// CSS CUSTOMIZAT ADIȚIONAL (după Bootstrap)
+// ───────────────────────────────────────────────────────────────────
+
+// Stiluri suplimentare pentru tema electronică/tech
+body {
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  font-weight: 500;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $box-shadow-lg;
+  }
+}
+
+.card {
+  box-shadow: $box-shadow;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: $box-shadow-lg;
+    transform: translateY(-2px);
+  }
+}
+
+// Navbar pentru tema tech
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Accent pe elemente interactive
+.form-control:focus,
+.form-select:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+}

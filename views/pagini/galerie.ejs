@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galerie produse - Sisteme satelit, electronică, IT & networking">
+    <meta name="author" content="Chiriac Ciprian-Mihai">
+    <title><%= titlu %></title>
+    
+    <!-- Bootstrap customizat -->
+    <link rel="stylesheet" href="/resurse/css/custom.css">
+    
+    <!-- CSS propriu -->
+    <link rel="stylesheet" href="/resurse/css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-satellite-dish me-2"></i>
+                Future Digital Technology
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Acasă</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/istoric">Istoric</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/despre">Despre</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/galerie">Galerie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/video">Video</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- HEADER -->
+    <header class="bg-light py-4">
+        <div class="container text-center">
+            <h1 class="display-5">Galerie Produse</h1>
+            <p class="lead">Sisteme Satelit, Electronică & IT Networking</p>
+        </div>
+    </header>
+    
+    <main>
+        <!-- BONUS: Sortare simplă -->
+        <div class="container my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3>Galerie Produse</h3>
+                </div>
+                <div class="col-md-6 text-end">
+                    <label for="sortare-galerie" class="me-2">
+                        <i class="fas fa-sort me-1"></i>
+                        Sortare:
+                    </label>
+                    <select id="sortare-galerie" class="form-select d-inline-block w-auto">
+                        <option value="original">Ordine originală</option>
+                        <option value="nume-asc">Nume (A-Z)</option>
+                        <option value="nume-desc">Nume (Z-A)</option>
+                        <option value="descriere-asc">Descriere (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Include fragmentul galeriei -->
+        <%- include('../fragmente/galerie-fragment', {
+            titluGalerie: 'Produsele Noastre',
+            caleGalerie: caleGalerie,
+            imagini: imagini,
+            oraCurenta: oraCurenta
+        }) %>
+        
+        <!-- Informații despre galerie -->
+        <div class="container my-5">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="alert alert-info">
+                        <h4 class="alert-heading">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Despre Galerie
+                        </h4>
+                        <p>
+                            Galeria este dinamică și afișează produsele în funcție de ora accesării. 
+                            Fiecare produs are intervale orare configurate când este disponibil pentru vizualizare.
+                        </p>
+                        <hr>
+                        <p class="mb-0">
+                            <strong>Număr imagini afișate:</strong> <%= imagini.length %> 
+                            (trunchiat la număr par pentru layout zig-zag)
+                        </p>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Licență Imagini</h5>
+                            <p class="card-text">
+                                Imaginile folosite în galerie provin din surse cu licențe corespunzătoare:
+                            </p>
+                            <ul class="small">
+                                <li><strong>CC0 (Creative Commons Zero):</strong> Domeniu public, fără restricții</li>
+                                <li><strong>CC-BY:</strong> Necesită atribuire autor (vezi sub imaginile respective)</li>
+                                <li><strong>Public Domain:</strong> Imagini NASA și alte surse publice</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-2">
+                <i class="fas fa-satellite-dish me-2"></i>
+                Future Digital Technology © 2026
+            </p>
+            <p class="mb-0">
+                Chiriac Ciprian-Mihai - Grupă 211 - Universitatea din București
+            </p>
+            <p class="mt-2 small">
+                <span class="badge bg-secondary me-2">ETAPA 4</span>
+                <span class="badge bg-primary">ETAPA 5</span>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- BONUS: JavaScript sortare galerie -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectSortare = document.getElementById('sortare-galerie');
+            const gridGalerie = document.querySelector('.grid-galerie');
+            
+            if (!selectSortare || !gridGalerie) return;
+            
+            // Salvează ordinea originală
+            const figureOriginale = Array.from(gridGalerie.querySelectorAll('figure'));
+            
+            selectSortare.addEventListener('change', function() {
+                const sortare = this.value;
+                const figures = Array.from(gridGalerie.querySelectorAll('figure'));
+                
+                // Sortare în funcție de opțiunea selectată
+                if (sortare === 'original') {
+                    // Restabilește ordinea originală
+                    figureOriginale.forEach(fig => gridGalerie.appendChild(fig));
+                } else if (sortare === 'nume-asc') {
+                    // Sortare după nume (A-Z)
+                    figures.sort((a, b) => {
+                        const numeA = a.querySelector('img').alt.toLowerCase();
+                        const numeB = b.querySelector('img').alt.toLowerCase();
+                        return numeA.localeCompare(numeB);
+                    });
+                    figures.forEach(fig => gridGalerie.appendChild(fig));
+                } else if (sortare === 'nume-desc') {
+                    // Sortare după nume (Z-A)
+                    figures.sort((a, b) => {
+                        const numeA = a.querySelector('img').alt.toLowerCase();
+                        const numeB = b.querySelector('img').alt.toLowerCase();
+                        return numeB.localeCompare(numeA);
+                    });
+                    figures.forEach(fig => gridGalerie.appendChild(fig));
+                } else if (sortare === 'descriere-asc') {
+                    // Sortare după descriere (A-Z)
+                    figures.sort((a, b) => {
+                        const descA = a.querySelector('figcaption').textContent.toLowerCase();
+                        const descB = b.querySelector('figcaption').textContent.toLowerCase();
+                        return descA.localeCompare(descB);
+                    });
+                    figures.forEach(fig => gridGalerie.appendChild(fig));
+                }
+            });
+        });
+    </script>
+</body>
+</html>

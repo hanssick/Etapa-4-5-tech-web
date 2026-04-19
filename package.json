@@ -1,0 +1,33 @@
+{
+  "name": "future-digital-technology-etapa4-5",
+  "version": "1.0.0",
+  "description": "ETAPA 4 + ETAPA 5 - Node.js + Express + EJS + SCSS + Bootstrap Custom",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "scss",
+    "sass",
+    "bootstrap",
+    "nodejs"
+  ],
+  "author": "Chiriac Ciprian-Mihai",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "sass": "^1.70.0",
+    "bootstrap": "^5.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titlu %></title>
+    <link rel="stylesheet" href="/resurse/css/custom.css">
+    <link rel="stylesheet" href="/resurse/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    
+    <main class="container my-5">
+        <h1>Istoricul Companiei</h1>
+        
+        <div class="timeline my-5">
+            <div class="mb-5">
+                <h3><i class="fas fa-calendar-alt text-primary me-2"></i> 2010 - Înființare</h3>
+                <p>Future Digital Technology a fost fondată în București cu o echipă de 5 specialiști în telecomunicații.</p>
+            </div>
+            
+            <div class="mb-5">
+                <h3><i class="fas fa-calendar-alt text-primary me-2"></i> 2013 - Expandare</h3>
+                <p>Am deschis primul sediu regional în Cluj-Napoca și am extins portofoliul cu produse networking.</p>
+            </div>
+            
+            <div class="mb-5">
+                <h3><i class="fas fa-calendar-alt text-primary me-2"></i> 2016 - Parteneriate</h3>
+                <p>Am devenit partener oficial al marilor producători de echipamente satelitare și networking.</p>
+            </div>
+            
+            <div class="mb-5">
+                <h3><i class="fas fa-calendar-alt text-primary me-2"></i> 2020 - Digitalizare</h3>
+                <p>Lansarea platformei de e-commerce și sisteme de management cloud pentru clienți enterprise.</p>
+            </div>
+            
+            <div class="mb-5">
+                <h3><i class="fas fa-calendar-alt text-primary me-2"></i> 2025 - Prezent</h3>
+                <p>Peste 500 de clienți activi și o echipă de 50 de specialiști. Lider de piață în domeniu.</p>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../fragmente/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
